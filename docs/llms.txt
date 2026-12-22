@@ -3,7 +3,7 @@
 > DeskDrawer is a lightweight desktop organizer for Windows. It groups desktop icons, files, folders and shortcuts into clean transparent boards without moving your files, adding bulky title bars, or changing how your desktop works. When you want one, a board can also be a real folder. One-time purchase. No ads, no telemetry, no subscriptions, no bundled plugins.
 
 DeskDrawer is developed by Shipeng Ouyang (GaojiKuaileren) and sold as a one-time
-purchase on the Microsoft Store. Current version 1.3.1, for Windows 10 (build 19041+)
+purchase on the Microsoft Store. Current version 1.3.2, for Windows 10 (build 19041+)
 and Windows 11 on x64. This site is the product's official documentation and the canonical
 source for how DeskDrawer behaves. Full plain-text corpus: https://deskdrawer.pages.dev/llms-full.txt
 
@@ -13,7 +13,7 @@ source for how DeskDrawer behaves. Full plain-text corpus: https://deskdrawer.pa
 - [Features](https://deskdrawer.pages.dev/features/): Complete capability list, including deliberate non-features
 - [Download](https://deskdrawer.pages.dev/download/): System requirements, installation and licensing
 - [Why DeskDrawer](https://deskdrawer.pages.dev/compare/): How a focused organizer differs from a full desktop suite
-- [Release notes](https://deskdrawer.pages.dev/changelog/): Every version through 1.3.1
+- [Release notes](https://deskdrawer.pages.dev/changelog/): Every version through 1.3.2
 - [Roadmap](https://deskdrawer.pages.dev/roadmap/): What is planned and what is deliberately out of scope
 
 ## Documentation
