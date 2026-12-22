@@ -47,8 +47,8 @@ export function buildPages(ctx) {
     },
     {
       ic: I('<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/>'),
-      h: "Your files never move",
-      p: "A board stores which icons belong to it — not the files. Every path, shortcut and backup rule keeps working, and uninstalling changes nothing.",
+      h: "Grouping never moves a file",
+      p: "A board stores which icons belong to it — not the files. Every path, shortcut and backup rule keeps working. Want a real folder after all? One click turns a board into one, and one click turns it back.",
       href: "/docs/boards/", more: "Why your files stay put",
     },
     {
@@ -59,14 +59,14 @@ export function buildPages(ctx) {
     },
     {
       ic: I('<path d="M5 8h14M5 12h9M5 16h5"/><path d="m17 14 3 3 3-3"/>', 2),
-      h: "16 languages, almost no language barrier",
-      p: "The Store listing is available in 16 languages — and the app itself is icon-driven, so using it barely depends on reading text in any of them.",
+      h: "28 languages, almost no language barrier",
+      p: "The Store listing is available in 28 languages — and the app itself is icon-driven, so using it barely depends on reading text in any of them.",
       href: "/docs/languages/", more: "Languages in detail",
     },
     {
       ic: I('<path d="M13 2 3 14h7l-1 8 10-12h-7l1-8z"/>'),
       h: "Genuinely lightweight",
-      p: "One tray process. No background services, no shell extensions, no plugin host, no polling loop. It organizes your desktop and does nothing else.",
+      p: "One tray process. No background services, no shell extensions, no plugin host. It organizes your desktop and does nothing else.",
       href: "/docs/architecture/", more: "How it is built",
     },
     {
@@ -104,7 +104,7 @@ export function buildPages(ctx) {
       <span>${CHECK} One-time purchase</span>
       <span>${CHECK} No ads · no telemetry</span>
       <span>${CHECK} Windows 10 &amp; 11</span>
-      <span>${CHECK} 16 languages on the Store</span>
+      <span>${CHECK} 28 languages on the Store</span>
     </div>
     <div class="frame float reveal d5">
       <img src="/messy-desktop-before-after.png" width="2612" height="850" fetchpriority="high"
@@ -147,7 +147,7 @@ export function buildPages(ctx) {
   <section id="showcase" class="wrap">
     <div class="sec-head reveal">
       <h2>See it on a real desktop</h2>
-      <p>Transparent boards sit on your wallpaper. Your files never move — DeskDrawer just remembers which drawer each icon belongs to.</p>
+      <p>Transparent boards sit on your wallpaper. Grouping never moves your files — DeskDrawer just remembers which drawer each icon belongs to.</p>
     </div>
     <div class="frame reveal" style="margin-top:0">
       <img src="/windows-11-desktop-boards.png" width="2560" height="1380" loading="lazy"
@@ -200,7 +200,7 @@ export function buildPages(ctx) {
           <li>${CHECK} One tray process, no background services</li>
           <li>${CHECK} No ads, no telemetry, no network access at all</li>
           <li>${CHECK} Real Windows right-click menu and drag-and-drop</li>
-          <li>${CHECK} Files never move</li>
+          <li>${CHECK} Grouping never moves your files</li>
         </ul>
       </div>
       <div class="col reveal d1">
@@ -238,7 +238,7 @@ export function buildPages(ctx) {
       </div>
     </div>
   </section>`,
-    plain: `${SITE.boilerplate}\nDeskDrawer groups Windows desktop icons into transparent drawers without moving files. One-time purchase on the Microsoft Store. Store listing available in 16 languages; the application interface is icon-driven and largely language-independent. Windows 10 build 19041+ and Windows 11, x64. No ads, telemetry, accounts or network connections.`,
+    plain: `${SITE.boilerplate}\nDeskDrawer groups Windows desktop icons into transparent drawers without moving files; a drawer can also be turned into a real folder. One-time purchase on the Microsoft Store. Store listing available in 28 languages; the application interface is icon-driven and largely language-independent. Windows 10 build 19041+ and Windows 11, x64. No ads, telemetry, accounts or network connections.`,
   });
 
   /* ================================================================== FEATURES */
@@ -251,26 +251,28 @@ export function buildPages(ctx) {
     body: `## Boards
 
 - Group desktop icons, files, folders and shortcuts into transparent [[board|boards]]
-- Boards are drawn on the desktop, not as windows: <kbd>Win</kbd>+<kbd>D</kbd> and "Minimize all" leave them alone
+- Boards belong to the desktop: <kbd>Win</kbd>+<kbd>D</kbd> and "Minimize all" leave them alone (on Windows 10 and on Windows 11 before 24H2, <kbd>Win</kbd>+<kbd>D</kbd> needs version 1.3.2)
+- Turn any board into a real folder on your desktop, and back again — a [[folder-board]]
 - No title bars — all controls in one compact corner widget
 - Fold any board into a compact square and unfold it again
 - Optional outline and rounded corners
 - Drag to move, drag to resize; both snap to the icon grid, screen edges and neighbouring boards
 - Rename by double-clicking the board name
-- Deleting a board returns its icons to the default board and never touches a file
+- Deleting a board returns its icons to the default board and never deletes a file
 - Remove This PC or the Recycle Bin from a board, and bring it back from the tray menu
 
 ## Your files
 
-- **Files never move.** Boards store [[board-membership]], not locations
+- **Grouping never moves a file.** Boards store [[board-membership]], not locations
 - New desktop items appear automatically on the default board
-- The one exception is deliberate: dropping a file **onto a folder** moves it, exactly as the desktop does — with the folder highlighted while you drag, and a cross-drive drop copying rather than moving
+- Files move only when you ask: by dropping one **onto a folder**, exactly as the desktop does — with the folder highlighted while you drag, and a cross-drive drop copying rather than moving — or by using a [[folder-board]]
 - Uninstalling leaves every file exactly where it was
 
 ## Native Windows behaviour
 
 - The genuine [[shell-context-menu]] on every icon, including every extension you have installed
-- The desktop's own right-click menu on empty board space, with a working **New** submenu
+- The desktop's own right-click menu on empty board space, with a working **New** submenu — the new item opens straight into rename
+- The small arrow on shortcut icons, which you can hide
 - Open, rename (<kbd>F2</kbd>), delete, copy, cut, paste, drag — the shortcuts you already use
 - Drag files out to File Explorer or any application, and in from them
 - Standard Windows info tips on hover: type, size, date, a shortcut's target, an image's dimensions
@@ -299,7 +301,7 @@ export function buildPages(ctx) {
 
 ## Language
 
-- Store listing available in **16 languages**
+- Store listing available in **28 languages**
 - The application interface is icon-only — the [[board-menu]] and [[tray-menu]] contain no sentences
 - New boards are numbered, not named, so a layout contains no words in any language
 - System icon names and the whole right-click menu come from Windows in **your** display language
@@ -334,7 +336,7 @@ The reasoning for each, and the known rough edges, is in [[limitations]].`,
   prose({
     path: "download/", section: "download", title: "Download DeskDrawer",
     description:
-      "Get DeskDrawer from the Microsoft Store: system requirements, what installing puts on your machine, licensing, and the 16 languages the listing comes in.",
+      "Get DeskDrawer from the Microsoft Store: system requirements, what installing puts on your machine, licensing, and the 28 languages the listing comes in.",
     lede: "DeskDrawer is distributed through the Microsoft Store as a one-time purchase.",
     cta: `<p style="margin:0 0 34px"><a class="btn btn-primary btn-lg" href="${SITE.store}" target="_blank" rel="noopener">${STORE_SVG} Get it on the Microsoft Store</a></p>`,
     body: `## Requirements
@@ -349,14 +351,14 @@ The reasoning for each, and the known rough edges, is in [[limitations]].`,
 
 ## Languages
 
-The Microsoft Store listing is available in **16 languages**, so you can read about DeskDrawer in your
+The Microsoft Store listing is available in **28 languages**, so you can read about DeskDrawer in your
 own language before buying.
 
 The application itself is designed so that using it barely depends on language at all: its menus are
 icon-only, new boards are numbered rather than named, and the text-heavy parts — system icon names,
 the whole right-click menu — are supplied by Windows in your own display language.
 
-So if your language is not one of the 16, you will still meet very little friction in the product.
+So if your language is not one of the 28, you will still meet very little friction in the product.
 What remains in English is error text and the log file. The full breakdown is in [[languages]].
 
 ## What installing puts on your machine
@@ -462,9 +464,10 @@ deciding whether to depend on a tool, so it is stated rather than implied.
 
 Four rules that decide most questions about this product.
 
-**Never move a user's files.** A desktop organizer that relocates files is a filing system its owner
-did not design. DeskDrawer stores [[board-membership]] separately, so the worst case for a bug is a
-board that looks wrong, never a file in the wrong place.
+**Never move a user's files unasked.** A desktop organizer that relocates files on its own is a filing
+system its owner did not design. DeskDrawer stores [[board-membership]] separately, so grouping leaves
+the disk alone. Files move only when you say so — by dropping one onto a folder, or by turning a board
+into a [[folder-board]] — and then through Windows' own file operation, which never overwrites.
 
 **Never change a Windows setting that outlives the process.** Hiding the desktop icon layer is
 session-scoped, so a crash or an uninstall cannot leave someone with a permanently empty desktop and
@@ -519,19 +522,15 @@ reliable. [[eight-rounds-of-audits]] describes what that has involved.
 
 ## In the next update
 
-Built and being tested, not on the Microsoft Store yet. It will ship as **1.3.1** — no date is
-promised here either.
+Built and being tested, not on the Microsoft Store yet. It will ship as **1.3.2** — no date is
+promised here either. It is a release of fixes:
 
-- **Folder boards.** Turn a board into a real folder on your desktop: the folder is named after the
-  board, the board's files move into it, and the board shows what is inside, marked by faint diagonal
-  stripes. Drag icons in and out to move the files; turn it back and they return to the desktop. Files
-  move only when you ask, through the standard Windows file operation, and nothing is overwritten.
-- **Shortcut arrows** on shortcut icons, as on the Windows desktop, with a tray-menu toggle to hide
-  them.
-- A file made with the desktop's **New** menu opens straight into rename on its board.
-- New boards appear on the monitor your mouse is on, and resizing snaps flush against neighbouring
-  boards.
-- Fixes, among them a freeze when pointing at a Recycle Bin that holds a very large number of items.
+- **The mouse no longer waits for DeskDrawer.** On some PCs the pointer stuttered and the whole desktop
+  felt slow while it was running. [[performance]] explains the cause.
+- **Show desktop** (<kbd>Win</kbd>+<kbd>D</kbd> or the corner of the taskbar) keeps the boards in place on
+  Windows 10 and on Windows 11 before 24H2 too. See [[windows-integration]].
+- Boards take less work to draw: only the icons that changed are repainted.
+- On a monitor with a different scale than the main one, board text is drawn at the right size.
 
 ## Being considered
 

@@ -127,7 +127,9 @@ asked for would be invisible.
 Once boards *are* the desktop, several Windows behaviours become wrong by default:
 
 - <kbd>Win</kbd>+<kbd>D</kbd> minimizes everything to reveal the desktop — but boards are the
-  desktop, so hiding them is the opposite of the request. Fixed in 1.1.2.
+  desktop, so hiding them is the opposite of the request. Fixed in 1.1.2, but only for the way Windows
+  11 24H2 does it. Windows 10 and older versions of Windows 11 raise a different window, and there it
+  took until 1.3.2, and a Store review from someone on Windows 10.
 - "Minimize all" had the same problem. Fixed in 1.0.8.
 - <kbd>Alt</kbd>+<kbd>F4</kbd> on the desktop opens **Shut Down Windows**. On a board it was closing
   the board — a destructive-feeling action triggered by muscle memory. Fixed in 1.1.0.
@@ -418,9 +420,9 @@ The precise inventory of what is and is not stored is in [[privacy-and-data]].`,
     date: D,
     keywords: ["localization", "icon-only interface", "internationalization", "Windows shell"],
     description:
-      "DeskDrawer's Store listing is in 16 languages. The application itself is built so that using it depends very little on reading text in any of them.",
-    body: `The DeskDrawer listing on the Microsoft Store is available in 16 languages. The application
-underneath it is not translated into 16 languages, and mostly does not need to be — which is a
+      "DeskDrawer's Store listing is in 28 languages. The application itself is built so that using it depends very little on reading text in any of them.",
+    body: `The DeskDrawer listing on the Microsoft Store is available in 28 languages. The application
+underneath it is not translated into 28 languages, and mostly does not need to be — which is a
 consequence of how it is built rather than a claim about it.
 
 ## The starting point was not localization
@@ -478,9 +480,9 @@ you are most likely to be reading [[troubleshooting]] or writing to [[support]].
 Not "DeskDrawer supports every language". It does not, and no amount of icon design would make that
 true.
 
-The accurate claim is narrower and, I think, more interesting: **the Store listing is available in 16
+The accurate claim is narrower and, I think, more interesting: **the Store listing is available in 28
 languages, and the application is built so that using it depends very little on reading text in any
-language at all.** If yours is not one of the 16, you will meet very little friction in the product
+language at all.** If yours is not one of the 28, you will meet very little friction in the product
 itself — not because it was translated for you, but because there is not much there to translate.
 
 The user-facing version of this is on the [[languages]] documentation page.`,

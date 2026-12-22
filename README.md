@@ -6,8 +6,7 @@ It is designed to be quiet, local-first, and clean: one-time purchase, no ads, n
 
 **Website: [deskdrawer.pages.dev](https://deskdrawer.pages.dev/)** · **[Get it on the Microsoft Store](https://apps.microsoft.com/detail/9n904wfphzfz)**
 
-> **Coming in the next update (1.3.1):** [folder boards](#folder-boards) and the shortcut-arrow toggle
-> are documented below but are not in the Microsoft Store version yet (1.2.9). See the
+> **New in 1.3.1:** [folder boards](#folder-boards) and the shortcut-arrow toggle. See the
 > [changelog](CHANGELOG.md).
 
 > **Full documentation is on the website.** This README is a quick visual guide; the site has the
@@ -124,7 +123,7 @@ Each board has a compact widget in its **bottom-right corner**: `[▾ arrow] [na
 
 ### Folder boards
 
-*New in 1.3.1, the next Microsoft Store update.*
+*New in 1.3.1.*
 
 An ordinary board only *groups* icons — the files stay loose on your desktop. A **folder board** is
 backed by a real folder instead: `Desktop\<board name>`. The board shows what is inside that folder,

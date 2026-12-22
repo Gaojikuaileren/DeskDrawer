@@ -69,7 +69,8 @@ Drag a file out to an Explorer window and it copies or moves for real. See [[men
 
 **<kbd>Win</kbd>+<kbd>D</kbd> does not hide your boards.** Boards *are* the desktop now, so showing
 the desktop shows them. Use the taskbar or <kbd>Alt</kbd>+<kbd>Tab</kbd> to get minimized windows
-back.
+back. (On Windows 10 and on Windows 11 before 24H2 this needs version 1.3.2 — see
+[[windows-integration]].)
 
 ## Where to go next
 
@@ -169,12 +170,32 @@ written up in [[why-boards-have-no-title-bar]].
 
 ## Creating and deleting
 
-**Create** from the tray menu or the board menu → **New board**. New boards are numbered (1, 2, 3…)
-rather than named, deliberately — see [[languages]].
+**Create** from the tray menu or the board menu → **New board**. It appears on the monitor your mouse
+is on. New boards are numbered (1, 2, 3…) rather than named, deliberately — see [[languages]].
 
 **Delete** from the board menu. The board disappears and its icons return to the [[default-board]].
-No file is deleted, moved or changed. There is no way for deleting a board to lose data, because a
-board never held your data in the first place — see [[board-membership]].
+No file is deleted, moved or changed, because an ordinary board never held your files in the first
+place — see [[board-membership]]. Deleting a [[folder-board]] moves its files back onto the desktop.
+
+## Folder boards
+
+An ordinary board only groups icons. A [[folder-board]] is backed by a real folder on your desktop,
+named after the board: it shows what is inside that folder, and the folder itself never appears on any
+board. Faint diagonal stripes tell it apart. New in 1.3.1.
+
+- **Make one:** [[board-menu]] → the folder with the arrow pointing in. The folder is created and the
+  board's files move into it, keeping their order. The default board cannot be converted, nor can a
+  board that holds a system icon such as This PC. Shortcuts from the shared *Public* desktop need
+  administrator rights to move, so they go back to the default board instead.
+- **Use it like any board.** Drag icons in and out, paste, drop files from Explorer, or right-click
+  empty space → **New**. The files really move into the folder, or back onto the desktop.
+- **Rename the board** and the folder is renamed with it. Rename the folder in Explorer and the board
+  follows; delete it there and the board becomes an ordinary, empty one.
+- **Make it ordinary again** with the same button, its arrow now pointing out, or delete the board. The
+  files move back onto the desktop and the empty folder is removed. If a file cannot move because
+  another program has it open, the board stays a folder board and nothing is lost — try again later.
+
+Nothing is ever overwritten: a file whose name is already taken gets a new one.
 
 ## Moving and resizing
 
@@ -223,7 +244,8 @@ use:
 ## What a board stores
 
 Its name, its rectangle, its [[sort-mode]] and direction, whether it fills rows or columns, whether
-it is folded (and the size to unfold to), and the list of items assigned to it. All of it in
+it is folded (and the size to unfold to), the list of items assigned to it, and whether it is a
+[[folder-board]]. All of it in
 [[config-json]], beside the few settings every board shares — [[icon-size]], outline and rounded
 corners. Nothing else.`,
       },
@@ -260,7 +282,8 @@ corners apply to every board.
 |---|---|
 | New board | Creates an empty board |
 | Rename | Edits the name in place |
-| Delete | Removes the board; icons return to the [[default-board]], files untouched |
+| Delete | Removes the board; icons return to the [[default-board]], no file is deleted |
+| Make it a folder board / an ordinary board | Moves the board's files into a real folder, or back onto the desktop — see [[folder-board]] |
 | Sorting | The [[sorting]] submenu |
 | Fill rows / Fill columns | Lays this board's icons out in rows or in columns — see [[boards]] |
 | Icon size | Four [[icon-sizes|sizes]], for every board |
@@ -277,6 +300,7 @@ Right-click the tray icon. It applies to the application.
 | New board | Creates an empty board |
 | Fix misplaced boards | Re-places off-screen, taskbar-covered or overlapping boards only |
 | Switch view | Toggles [[view-mode]] between boards and the plain desktop |
+| Shortcut arrows | Shows or hides the small arrow on shortcut icons |
 | Bring back system icons | Shows again the system icons (This PC, Recycle Bin…) you removed from boards with <kbd>Delete</kbd>. Present only while one is hidden |
 | Run at startup | Toggles [[autostart]] |
 | Open the configuration folder | Opens the folder holding [[config-json]] and [[error-log]] |
@@ -294,7 +318,8 @@ versions**. Since 1.2.1 it is the full menu, equivalent to Windows 11's **Show m
 than a subset.
 
 Right-click **empty space** on a board and you get the desktop's own menu. Items created from its
-**New** submenu are created on the desktop and assigned to the board you clicked in.
+**New** submenu are created on the desktop and assigned to the board you clicked in — on a
+[[folder-board]], inside its folder — and open straight into rename.
 
 :::note Why this matters more than it sounds
 An organizer with a hand-written context menu silently loses every shell extension you have
@@ -439,21 +464,22 @@ tool that is meant to be invisible. See [[limitations]].`,
         body: `Dragging is where a desktop organizer can most easily do something you did not intend, so
 this page is precise about which drags touch the file system and which do not.
 
-## The four drags
+## What each drag does
 
 | Drag | Touches disk? |
 |---|---|
 | Icon → another board | **No.** Updates [[board-membership]] only |
 | Icon → elsewhere in the same board | **No.** Sets its manual position |
+| Icon → into or out of a [[folder-board]] | **Yes.** Moves the file into its folder, or back onto the desktop |
 | Icon → a **folder** shown on a board | **Yes.** Moves the file into that folder |
 | Icon → an Explorer window or another app | **Yes.** Copies or moves, as Explorer would |
 
-Only the last two change anything on disk, and both are gestures that do the same thing on the real
-desktop.
+Only the last three change anything on disk.
 
 ## Dropping onto a folder
 
-This is the one gesture that relocates a file from inside DeskDrawer. It has three safeguards:
+Apart from a [[folder-board]], this is the one gesture that relocates a file from inside DeskDrawer.
+It has three safeguards:
 
 - **The folder highlights** while you drag over it, so you can always tell whether you are about to
   reorder icons or drop a file inside something. Added in 1.1.4 after the ambiguity proved real.
@@ -477,7 +503,8 @@ no-op rather than a cancelled transfer.
 ## Dragging in from Explorer
 
 Files dropped onto a board are placed on the desktop and assigned to that board. They land as files
-on your desktop, exactly as if you had dropped them on the desktop itself.
+on your desktop, exactly as if you had dropped them on the desktop itself. On a [[folder-board]] they
+land in its folder.
 
 ## If a drag seems to hang
 
@@ -540,14 +567,14 @@ configuration to a machine with a different display arrangement will therefore n
         title: "Languages and language independence",
         nav: "Languages",
         description:
-          "DeskDrawer's Store listing is available in 16 languages, and the application itself is designed so that using it depends very little on reading text at all.",
+          "DeskDrawer's Store listing is available in 28 languages, and the application itself is designed so that using it depends very little on reading text at all.",
         related: ["menus", "getting-started", "designing-for-language-independence"],
         body: `There are two separate questions here, and they have different answers.
 
-## The Microsoft Store listing: 16 languages
+## The Microsoft Store listing: 28 languages
 
 The DeskDrawer listing on the Microsoft Store — its description, feature list and metadata — is
-available in **16 languages**. If your Store is set to one of them, you read about DeskDrawer in your
+available in **28 languages**. If your Store is set to one of them, you read about DeskDrawer in your
 own language before you buy it.
 
 ## The application: designed to need very little language
@@ -560,7 +587,7 @@ four squares of increasing size. Outline is a rectangle. Quit is a power symbol.
 
 That is not a shortcut taken to avoid translation work. It is the same decision that keeps the menus
 small and fast, and it has a side effect worth naming plainly: **you can use DeskDrawer comfortably
-whether or not your language is one of the 16.**
+whether or not your language is one of the 28.**
 
 ### What this looks like in practice
 
@@ -571,7 +598,7 @@ whether or not your language is one of the 16.**
 | System icon names (This PC, Recycle Bin…) | **Your Windows display language**, taken from Windows |
 | Right-click menu on a file | **Your Windows display language** — it is Windows' own menu |
 | File names, folder names, tooltips | Whatever they already are on your PC |
-| Store listing | 16 languages |
+| Store listing | 28 languages |
 
 Two of those rows are the important ones. Because DeskDrawer shows the real
 [[shell-context-menu]] rather than a hand-written imitation, that menu arrives already translated by
@@ -585,7 +612,7 @@ That was a deliberate change in 1.0.5, so that no layout ever contains a word in
 does not read.
 
 :::key
-16 languages on the Store listing, and an application built so that reading is barely part of using
+28 languages on the Store listing, and an application built so that reading is barely part of using
 it. That is the honest version of the claim: DeskDrawer is not translated into every language, but
 using it depends very little on translation.
 :::
@@ -677,9 +704,9 @@ attach it to a report yourself. See [[privacy-and-data]].`,
 Copy [[config-json]] from the [[configuration-folder]] — tray menu → **Open the configuration
 folder**. That single file is your entire layout.
 
-You do not need to back up your desktop files as part of this, because DeskDrawer never moved them.
-They are in your desktop folder, where whatever already backs up your documents is presumably
-covering them.
+You do not need to back up your desktop files as part of this. They are in your desktop folder — those
+of a [[folder-board]] in its folder there — where whatever already backs up your documents is
+presumably covering them.
 
 ## Restoring
 
@@ -753,7 +780,9 @@ with any firewall or network monitor.
 ## What DeskDrawer can see, by necessity
 
 It reads your desktop folder — that is the product. It resolves icons through the Windows shell, and
-it asks the shell for context menus and info tips. All of that is local, in-process work.
+it asks the shell for context menus and info tips. To scroll boards and draw a selection across them it
+also sees mouse movement and clicks, uses them on the spot and stores nothing. All of that is local,
+in-process work.
 
 It does not read the *contents* of your files. It needs names, types, sizes, dates and icons; it has
 no reason to open a document and does not.
@@ -797,8 +826,9 @@ For a [[portable-build]]: delete the executable and \`%APPDATA%\\DeskDrawer\`.
 
 ## Your files
 
-Untouched. Every file is exactly where it was on your desktop, because DeskDrawer never moved
-anything — see [[board-membership]]. Uninstalling a desktop organizer should never be a data
+Untouched. Every file stays where it is on your desktop — see [[board-membership]]. The files of a
+[[folder-board]] stay in its folder, which remains on the desktop as an ordinary folder; turn the board
+back first if you would rather have them loose. Uninstalling a desktop organizer should never be a data
 decision, and with DeskDrawer it is not.
 
 ## If the desktop looks empty afterwards
@@ -905,7 +935,7 @@ including, memorably, the mouse wheel. See [[offline-network-shares]].
 ## Boards are not ordinary windows
 
 Board windows sit at desktop level rather than in the normal window stack. That is what produces the
-behaviours in [[boards]]: <kbd>Win</kbd>+<kbd>D</kbd> does not hide them, "Minimize all" does not
+behaviours in [[windows-integration]]: <kbd>Win</kbd>+<kbd>D</kbd> does not hide them, "Minimize all" does not
 minimize them, <kbd>Alt</kbd>+<kbd>F4</kbd> gives the shutdown dialog, and applications launched over
 them still come to the front.
 
@@ -945,7 +975,12 @@ whose desktop icons are gone and who has no idea which setting to change.
 
 <kbd>Win</kbd>+<kbd>D</kbd> and the taskbar's "Show desktop" corner minimize everything to reveal the
 desktop. For DeskDrawer that is backwards: the boards *are* the desktop, so hiding them is the
-opposite of what was asked. Since 1.1.2 both gestures leave boards in place.
+opposite of what was asked. Both gestures are meant to leave boards in place.
+
+How that is done depends on the Windows version, because Windows raises a different window over
+everything else in each case. Windows 11 24H2 and newer are handled since 1.1.2. On Windows 10 and
+older versions of Windows 11 the boards still disappeared, although the release notes called it fixed;
+that is corrected in 1.3.2.
 
 The trade is stated in the changelog: use the taskbar or <kbd>Alt</kbd>+<kbd>Tab</kbd> to restore
 minimized windows.
@@ -1012,20 +1047,24 @@ in Windows. No global keyboard hook. No Explorer replacement. See [[limitations]
         related: ["memory-usage", "architecture", "troubleshooting"],
         body: `## The design rule
 
-The interface thread never waits on the file system. Everything else on this page follows from that
-one rule.
+The interface thread never waits on the file system, and the mouse never waits for the interface
+thread. Everything else on this page follows from those two rules. The second one took until 1.3.2.
 
 ## Idle cost
 
-At rest, DeskDrawer is doing nothing. There is no polling loop, no timer sweeping the desktop, no
-background service. It waits on:
+At rest, DeskDrawer does very little, and there is no background service. It waits on:
 
 - a change notification for the desktop folder
 - a change notification for the Recycle Bin
 - ordinary window messages
 
-The periodic Recycle Bin check that existed before 1.1.0 was removed precisely because a timer that
-fires forever is a permanent tax on a machine that is otherwise asleep.
+A small check does run all the time, ten times a second: are the boards still on the desktop, and are
+the native icons still hidden? Windows does not announce every way the desktop can change, and this
+check is what keeps boards in place after **Show desktop**. It asks Windows a few questions and reads no
+files.
+
+The periodic query of the Recycle Bin that existed before 1.1.0 was removed, because asking for its
+contents over and over is real work.
 
 ## Startup
 
@@ -1062,7 +1101,20 @@ it. The full story is in [[offline-network-shares]].
 
 1.2.8 removed two more waits of the same shape on the interface thread, neither of them involving a
 network: dragging icons over shortcuts read each shortcut from disk on every mouse move, and copying
-while another program held the clipboard could wait for up to two seconds.
+while another program held the clipboard could wait for up to two seconds. 1.3.1 removed another:
+pointing at a Recycle Bin that holds a very large number of items.
+
+## When the mouse stuttered
+
+Up to 1.3.1 there was a deeper problem behind all of these. To scroll boards and draw a selection
+across them, DeskDrawer has to see mouse input, and Windows does not move the pointer until every
+program that asked for that has answered. DeskDrawer answered on its interface thread. Whenever that
+thread was busy drawing or waiting, the pointer of the whole PC waited too, in every application. A fast
+PC hid it; on some others the mouse visibly stuttered.
+
+From 1.3.2 a separate thread answers, at once. It listens only while you can reach the desktop with the
+pointer, so not while a game or a maximized window covers the screen. Drawing a board also takes less
+work, because only the icons that changed are repainted.
 
 ## What can still be slow
 
@@ -1262,6 +1314,16 @@ Task Manager can disable it and that disable wins. Re-enable it there or in the 
 
 New desktop items join the [[default-board]]. If it is folded or off-screen you will not see them
 there. Unfold it, or run **Fix misplaced boards**.
+
+## The mouse stutters while DeskDrawer is running
+
+Up to 1.3.1 this could happen on some PCs. Version 1.3.2 fixes the cause, which is described in
+[[performance]]. If you still see it on 1.3.2, please send a report.
+
+## Win+D hides my boards
+
+They are meant to stay. On Windows 10 and on Windows 11 before 24H2 they disappeared until version 1.3.2.
+See [[windows-integration]].
 
 ## Win+D hides my windows but not my boards
 

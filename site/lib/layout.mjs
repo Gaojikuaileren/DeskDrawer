@@ -123,7 +123,8 @@ function graph(page) {
             },
             featureList: [
               "Group desktop icons, files, folders and shortcuts into transparent boards",
-              "Files never move — boards store membership, not locations",
+              "Grouping never moves files — boards store membership, not locations",
+              "Turn a board into a real folder on the desktop, and back",
               "Native Windows right-click menu, drag and drop, rename, delete",
               "Sort each board by name, type, size, date or manual order",
               "Fill rows or fill columns, per board",

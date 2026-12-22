@@ -52,7 +52,7 @@ The practical differences that matter when choosing:
     related: ["board", "desktop-organizer", "one-time-purchase", "architecture"],
     body: `DeskDrawer is a single-purpose Windows utility. It reads what is on your desktop, draws
 transparent [[board|boards]] on top of the wallpaper, and lets you decide which icons belong to
-which board. The files themselves are never touched — see [[board-membership]].
+which board. Grouping never touches the files themselves — see [[board-membership]].
 
 ## Identity
 
@@ -77,7 +77,7 @@ reason the application stays small enough to run from the tray without a backgro
 ## How it behaves at a glance
 
 - Boards are drawn as part of the desktop, not as ordinary windows, so <kbd>Win</kbd>+<kbd>D</kbd>
-  and "Minimize all" leave them alone.
+  and "Minimize all" leave them alone. ([[windows-integration]] says from which version on yours.)
 - The [[native-icon-layer]] is hidden only while DeskDrawer is running, and only for the current
   session.
 - Right-clicking anything on a board opens the [[shell-context-menu]] — the real one, including
@@ -110,7 +110,8 @@ A board records the *identity* of the icons assigned to it, its rectangle in scr
 All of this lives in [[config-json]].
 
 A board does **not** store your files, copies of your files, or paths that would break if a file
-moved. See [[board-membership]] for the exact semantics.
+moved. See [[board-membership]] for the exact semantics, and [[folder-board]] for the one kind of board
+that does keep its files in a folder.
 
 ## Behaviour that follows from being part of the desktop
 
@@ -160,20 +161,19 @@ coming from organizers that physically sort files into folders.
 
 ## The rule
 
-Your desktop is a folder on disk. DeskDrawer does not change what is in that folder. When you drag an
-icon from one board to another, exactly one thing happens: DeskDrawer updates a line in
+Your desktop is a folder on disk. Grouping icons does not change what is in that folder. When you drag an
+icon from one ordinary board to another, exactly one thing happens: DeskDrawer updates a line in
 [[config-json]] recording the new board. The file does not move. Its path does not change. Every
 shortcut, recent-files entry, backup rule and script that pointed at it still works.
 
 :::key
-Grouping never moves a file. The only DeskDrawer gesture that moves anything on disk is deliberately
-dropping a file **onto a folder icon**, which is the same action the real desktop performs.
+Grouping never moves a file. Files move on disk only when you ask for it: by dropping one **onto a folder
+icon**, which is the same action the real desktop performs, or by using a [[folder-board]].
 :::
 
 ## Consequences worth knowing
 
-- **Uninstalling is safe.** Remove DeskDrawer and every file is exactly where it always was. See
-  [[uninstall]].
+- **Uninstalling is safe.** Remove DeskDrawer and every file stays where it is. See [[uninstall]].
 - **Membership can outlive the file.** If a file is deleted outside DeskDrawer, its membership entry
   is simply dropped the next time the desktop is read.
 - **Renaming is fine.** DeskDrawer follows the item, so a renamed file stays on its board.
@@ -268,10 +268,30 @@ Folding is per board and is remembered in [[config-json]] across restarts.`,
   },
 
   {
+    slug: "folder-board",
+    term: "Folder board",
+    short:
+      "A folder board is a DeskDrawer board backed by a real folder on the desktop: it shows what is inside that folder, and dragging an icon in or out of the board moves the file in or out of the folder.",
+    related: ["board", "board-membership", "board-menu", "boards"],
+    body: `An ordinary [[board]] only groups icons; the files stay loose on your desktop. A folder board is
+for the times you do want them in a folder, without hiding them behind a double-click.
+
+One button in the [[board-menu]] turns a board into a folder board: a folder named after the board
+appears on your desktop, the board's files move into it, and the board goes on showing them. The same
+button turns it back, moves the files onto the desktop and removes the empty folder.
+
+You can tell a folder board by its faint diagonal stripes. The folder itself is not shown on any board
+while DeskDrawer runs. Quit DeskDrawer, or uninstall it, and it is an ordinary folder on your desktop.
+
+Folder boards arrived in 1.3.1. What can and cannot be converted, and what happens to files whose name
+is already taken, is described in [[boards]].`,
+  },
+
+  {
     slug: "board-menu",
     term: "Board menu",
     short:
-      "The board menu is DeskDrawer's own icon-only menu, opened by right-clicking a board's name block, containing new board, rename, delete, sorting, fill rows or columns, icon size, outline, rounded corners and quit.",
+      "The board menu is DeskDrawer's own icon-only menu, opened by right-clicking a board's name block, containing new board, rename, delete, folder board, sorting, fill rows or columns, icon size, outline, rounded corners and quit.",
     related: ["board-widget", "tray-menu", "shell-context-menu", "menus"],
     body: `Right-click the name block in the [[board-widget]] to open it. The menu is icon-only and dark,
 which keeps it small and language-independent.
@@ -280,7 +300,8 @@ which keeps it small and language-independent.
 |---|---|
 | New board | Creates an empty board |
 | Rename | Edits the board name in place |
-| Delete | Removes the board; its icons return to the [[default-board]], files untouched |
+| Delete | Removes the board; its icons return to the [[default-board]], no file is deleted |
+| Make it a folder board / an ordinary board | Moves the board's files into a real folder, or back — see [[folder-board]] |
 | Sorting | Opens the [[sort-mode]] submenu |
 | Fill rows / Fill columns | Lays this board's icons out in rows or in columns ([[boards]]) |
 | Icon size | Four [[icon-size|sizes]], for every board |
@@ -299,7 +320,7 @@ you the Windows menu; right-clicking the board *name* gives you this one.`,
     term: "Tray menu",
     aka: ["notification area menu"],
     short:
-      "The tray menu is DeskDrawer's application-level menu, opened from its system tray icon, containing new board, fix misplaced boards, switch view, bring back system icons (only while one is hidden), run at startup, open the configuration folder, help and quit.",
+      "The tray menu is DeskDrawer's application-level menu, opened from its system tray icon, containing new board, fix misplaced boards, switch view, shortcut arrows, bring back system icons (only while one is hidden), run at startup, open the configuration folder, help and quit.",
     related: ["board-menu", "view-mode", "autostart", "configuration-folder", "menus"],
     body: `DeskDrawer has no main window, so the tray icon is the application. Right-click it for:
 
@@ -308,6 +329,7 @@ you the Windows menu; right-clicking the board *name* gives you this one.`,
 | New board | Creates an empty board |
 | Fix misplaced boards | Re-places boards that are off-screen, under the taskbar or overlapping; correctly placed boards are not moved |
 | Switch view | Toggles [[view-mode]] between boards and the plain Windows desktop |
+| Shortcut arrows | Shows or hides the small arrow on shortcut icons |
 | Bring back system icons | Restores the system icons (This PC, Recycle Bin…) removed from boards; present only while one is hidden |
 | Run at startup | Toggles [[autostart]] |
 | Open the configuration folder | Opens the [[configuration-folder]] containing [[config-json]] and [[error-log]] |
@@ -491,11 +513,11 @@ keyboard shortcuts apply to it immediately.`,
     slug: "drag-into-folder",
     term: "Drag into folder",
     short:
-      "Drag into folder is the gesture of dropping a file onto a folder icon shown on a board, which moves the file into that folder on disk — the only DeskDrawer gesture that relocates a file.",
+      "Drag into folder is the gesture of dropping a file onto a folder icon shown on a board, which moves the file into that folder on disk.",
     related: ["board-membership", "drag-and-drop", "shortcut"],
-    body: `Everywhere else in DeskDrawer, dragging changes [[board-membership]] only. This gesture is
-the exception, and it is the exception because the real desktop behaves the same way: drop a file on
-a folder and it goes in the folder.
+    body: `Dragging between ordinary boards changes [[board-membership]] only. This gesture moves the file,
+because the real desktop behaves the same way: drop a file on a folder and it goes in the folder. (The
+other drag that moves a file is one into or out of a [[folder-board]].)
 
 ## Safeguards
 
@@ -517,7 +539,8 @@ Folder [[shortcut|shortcuts]] are valid targets too, not only real folders.`,
       "A shortcut is a small Windows .lnk file that points at another file, folder or program; DeskDrawer treats shortcuts as ordinary board items and resolves them through Windows rather than reading them itself.",
     related: ["board-membership", "shell-context-menu", "troubleshooting"],
     body: `Most desktop icons are shortcuts rather than the thing itself. DeskDrawer shows them,
-groups them and launches them like any other item.
+groups them and launches them like any other item, with the small corner arrow Windows uses. The
+[[tray-menu]] can hide the arrow.
 
 ## Broken shortcuts
 

@@ -11,15 +11,16 @@ export const SITE = {
   name: "DeskDrawer",
   legalName: "DeskDrawer - Desktop Organizer",
   tagline: "Lightweight Windows desktop organizer",
-  version: "1.2.9",
-  released: "2026-09-01",
-  updated: "2026-10-04",
+  version: "1.3.1",
+  released: "2026-10-05",
+  updated: "2026-12-22",
 
   // The single sentence every surface — page, card, schema, llms.txt — agrees on.
   boilerplate:
     "DeskDrawer is a lightweight desktop organizer for Windows. It groups desktop icons, " +
     "files, folders and shortcuts into clean transparent boards without moving your files, " +
-    "adding bulky title bars, or changing how your desktop works. One-time purchase. " +
+    "adding bulky title bars, or changing how your desktop works. When you want one, a board can " +
+    "also be a real folder. One-time purchase. " +
     "No ads, no telemetry, no subscriptions, no bundled plugins.",
 
   // Second Search Console ownership proof. The HTML-file method still works, but Cloudflare

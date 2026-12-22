@@ -3,12 +3,28 @@
  * goes on the roadmap page, never here.
  *
  * Dates come from commit history: the public repository's up to 1.2.5, the commit that
- * shipped the version after that. The earliest versions have none: they predate the
+ * shipped the version up to 1.2.9, and from 1.3.1 the day it appeared on the Store. The
+ * earliest versions have none: they predate the
  * repository being made public on 3 July 2026. An invented date would be worse than an
  * absent one.
  */
 
 export const RELEASES = [
+  {
+    version: "1.3.1", date: "2026-10-05", kind: "Feature",
+    summary: "Folder boards — turn a board into a real folder on your desktop, and back. Plus shortcut arrows, and a fix for a freeze over a very full Recycle Bin.",
+    notes: [
+      "Includes 1.3.0, which was not released on its own.",
+      "**Folder boards.** Any board except the default one can become a real folder on your desktop: board menu → the folder-with-arrow button. The folder is named after the board, the board's files move into it, and the board shows what is inside, marked by faint diagonal stripes. Drag icons in and out to move the files, rename the board to rename the folder, and press the same button again to move the files back and remove the empty folder. Nothing is ever overwritten.",
+      "**Shortcut arrows.** Shortcut icons carry the small corner arrow, as on the Windows desktop. A tray-menu button hides it.",
+      "A file made with the desktop's **New** menu opens straight into rename on its board instead of keeping its default name.",
+      "A new board appears on the monitor your mouse is on, two icons wide and one tall.",
+      "Resizing a board snaps flush against a neighbouring board, not only against the screen edge.",
+      "Fixed: pointing at the Recycle Bin could freeze the mouse and make the whole PC lag when the bin held a very large number of items.",
+      "Fixed: the hover info tip could flicker on and off near the bottom-right corner of the screen.",
+      "Fixed: a file pasted or dropped onto a board, while a file with the same name was already on the desktop, fell to the default board instead of joining the board you chose.",
+    ],
+  },
   {
     version: "1.2.9", date: "2026-09-01", kind: "Feature",
     summary: "Fill rows or fill columns, per board — and a fix for system icons the Store version could not bring back.",
@@ -132,7 +148,7 @@ export const RELEASES = [
     version: "1.1.2", date: "2026-07-07", kind: "Fix",
     summary: "Show desktop stopped hiding the boards.",
     notes: [
-      "Win+D and the taskbar \"Show desktop\" corner no longer collapse your boards. Because the boards are your desktop, showing the desktop now keeps them in place instead of hiding them. To bring minimized windows back, use the taskbar or Alt+Tab.",
+      "On the newest Windows 11 versions, Win+D and the taskbar \"Show desktop\" corner no longer collapse your boards. Because the boards are your desktop, showing the desktop now keeps them in place instead of hiding them. To bring minimized windows back, use the taskbar or Alt+Tab.",
     ],
     reading: ["hiding-the-desktop-icon-layer"],
   },

@@ -56,7 +56,9 @@ groups your desktop icons while leaving every one of them visible.
 There are two other differences. Filing moves files, so every path that pointed at them now points
 somewhere else; a board records only which icons belong together, so nothing on disk moves — see
 [[board-membership]]. And a desktop you sort by hand on Monday is untidy again by Friday, because
-downloads and screenshots keep arriving; new items simply join the [[default-board]] instead.`,
+downloads and screenshots keep arriving; new items simply join the [[default-board]] instead.
+
+You can also have both. A [[folder-board]] is a real folder whose contents stay visible on your desktop.`,
   },
   {
     slug: "how-is-it-different", cat: "basics",
@@ -108,9 +110,13 @@ There is no advertising-supported version, because there is no advertising. See 
   {
     slug: "does-it-slow-down-my-pc", cat: "basics",
     q: "Will DeskDrawer slow down my PC?",
-    a: `It is designed not to. At rest it runs no polling loop and no timer — it waits on change
-notifications for your desktop folder and the Recycle Bin and otherwise does nothing. There are no
-background services; the whole application is one tray process.
+    a: `It is designed not to. Versions up to 1.3.1 did on some PCs, though: the mouse stuttered and the
+desktop felt slow while DeskDrawer was running. Version 1.3.2 fixes the cause, and [[performance]]
+explains it.
+
+At rest it waits on change notifications for your desktop folder and the Recycle Bin, and makes one
+small check, ten times a second, that the boards are still on the desktop. There are no background
+services; the whole application is one tray process.
 
 Rather than trust a number from someone else's machine, check yours: **Task Manager → Details →
 DeskDrawer.exe**. [[performance]] and [[memory-usage]] explain what drives those figures.`,
@@ -120,21 +126,23 @@ DeskDrawer.exe**. [[performance]] and [[memory-usage]] explain what drives those
   {
     slug: "does-it-move-my-files", cat: "files",
     q: "Does DeskDrawer move or change my files?",
-    a: `No. Your files stay in your desktop folder, at their original paths. DeskDrawer stores only
+    a: `Not unless you ask it to. Your files stay in your desktop folder, at their original paths. DeskDrawer stores only
 [[board-membership]] — a record of which board each icon belongs to — in its own configuration file.
 
 Dragging an icon between boards changes that record and nothing else. No file is moved, copied,
 renamed or altered. Every shortcut, script, backup rule and recent-files entry that pointed at a file
 still points at it.
 
-The one exception is deliberate and matches the real desktop: dropping a file **onto a folder icon**
-moves it into that folder. See [[drag-and-drop]].`,
+There are two exceptions, and both start with you. Dropping a file **onto a folder icon** moves it into
+that folder, as on the real desktop — see [[drag-and-drop]]. And turning a board into a [[folder-board]]
+moves its files into a real folder on your desktop, until you turn it back.`,
   },
   {
     slug: "what-happens-if-i-uninstall", cat: "files",
     q: "What happens to my files if I uninstall DeskDrawer?",
-    a: `Nothing. Every file is exactly where it always was, because DeskDrawer never moved anything.
-Uninstalling a desktop organizer should not be a data decision, and with DeskDrawer it is not.
+    a: `Nothing. Every file stays where it is. If you made a [[folder-board]], its files stay in its folder on
+your desktop, which is then an ordinary folder. Uninstalling a desktop organizer should not be a data
+decision, and with DeskDrawer it is not.
 
 If the desktop looks empty immediately after uninstalling while DeskDrawer was still running, the
 icons return at your next sign-in — or right away via right-click the desktop → **View** → **Show
@@ -144,10 +152,11 @@ desktop icons**. The full procedure is in [[uninstall]].`,
     slug: "does-deleting-a-board-delete-files", cat: "files",
     q: "If I delete a board, do I lose the files in it?",
     a: `No. Deleting a board is purely organizational: its icons return to the [[default-board]] and not
-one file is touched.
+one file is touched. An ordinary board never contained your files in the first place — it contained a
+list of which icons belong to it.
 
-A board never contained your files in the first place — it contained a list of which icons belong to
-it. There is no way for deleting a board to lose data.`,
+A [[folder-board]] does contain them, so deleting one first moves its files back onto the desktop. If
+one cannot be moved, the board stays.`,
   },
   {
     slug: "what-if-deskdrawer-crashes", cat: "files",
@@ -282,7 +291,8 @@ subset. See [[menus]].`,
     slug: "can-i-create-new-files-on-a-board", cat: "using",
     q: "Can I create a new file or folder directly on a board?",
     a: `Yes. Right-click empty space on a board and you get the desktop's own context menu, including
-**New**. The item is created on your desktop and assigned to the board you clicked in.
+**New**. The item is created on your desktop, assigned to the board you clicked in, and opens straight
+into rename.
 
 This path was hardened considerably in 1.2.0 and 1.2.2 — creating several items in a row now works
 reliably on every route, including the classic "Show more options" menu.`,
@@ -309,7 +319,7 @@ The mixed selection can then be dragged, copied, cut or deleted as one unit.`,
   {
     slug: "drag-into-a-folder", cat: "using",
     q: "Can I drag a file into a folder shown on a board?",
-    a: `Yes, and this is the one gesture that actually moves a file, exactly as on the real desktop. The
+    a: `Yes, and this actually moves the file, exactly as on the real desktop. The
 target folder highlights while you drag over it so the intent is never ambiguous, and dragging across
 drives copies rather than moves — matching Explorer, so nothing is silently removed from a USB stick.
 
@@ -393,7 +403,7 @@ large permanent cost — in memory, in CPU and in trust — for a utility that i
   {
     slug: "what-languages-does-it-support", cat: "languages",
     q: "What languages does DeskDrawer support?",
-    a: `The DeskDrawer listing on the Microsoft Store is available in **16 languages**, so you can read
+    a: `The DeskDrawer listing on the Microsoft Store is available in **28 languages**, so you can read
 about the product in your own language before buying.
 
 The application itself is a different matter, and a more interesting one: its interface is icon-only,
@@ -403,7 +413,7 @@ distinction is explained in [[languages]].`,
   },
   {
     slug: "can-i-use-it-if-my-language-is-not-supported", cat: "languages",
-    q: "Can I use DeskDrawer if my language is not one of the 16?",
+    q: "Can I use DeskDrawer if my language is not one of the 28?",
     a: `Yes, comfortably. DeskDrawer is built so that using it barely depends on reading text at all.
 
 Its two menus contain no sentences — every command is a glyph. New boards are numbered rather than
@@ -428,21 +438,21 @@ language-independence turned out to be the bigger benefit. See
   {
     slug: "is-the-store-page-localized", cat: "languages",
     q: "Is the Microsoft Store page translated?",
-    a: `Yes — the Store listing, including its description and feature list, is available in 16
+    a: `Yes — the Store listing, including its description and feature list, is available in 28
 languages. If your Store is set to one of them, you see it in your own language.
 
 This website and its documentation are English only.`,
   },
   {
     slug: "is-the-app-fully-translated", cat: "languages",
-    q: "Is the application itself fully translated into 16 languages?",
+    q: "Is the application itself fully translated into 28 languages?",
     a: `No, and it is worth being precise rather than letting the Store figure imply more than it should.
 
-The **Store listing** is available in 16 languages. The **application** ships English-only strings —
+The **Store listing** is available in 28 languages. The **application** ships English-only strings —
 but it owns very few strings, because its interface is icons and because the text-heavy parts
 (context menus, system icon names) are provided by Windows in your display language.
 
-So the accurate claim is not "DeskDrawer supports 16 languages" but "the Store listing is in 16
+So the accurate claim is not "DeskDrawer supports 28 languages" but "the Store listing is in 28
 languages, and using the app depends very little on language at all." [[languages]] has the full
 breakdown of what comes from where.`,
   },
@@ -475,7 +485,9 @@ That also means DeskDrawer adds nothing to your right-click menus anywhere else 
     slug: "win-d-does-not-hide-boards", cat: "windows",
     q: "Why does Win+D not hide my boards?",
     a: `Because your boards *are* the desktop now, so showing the desktop shows them — hiding them would
-be the opposite of what you asked for. This changed in 1.1.2.
+be the opposite of what you asked for.
+
+If they do disappear, you are on Windows 10 or on Windows 11 before 24H2, where this needs version 1.3.2.
 
 To bring minimized windows back, use the taskbar or <kbd>Alt</kbd>+<kbd>Tab</kbd>. See
 [[windows-integration]].`,

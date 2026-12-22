@@ -1,6 +1,17 @@
 # Changelog
 
-## Next update — 1.3.1 (not on the Microsoft Store yet)
+## Next update — 1.3.2 (not on the Microsoft Store yet)
+- Fixed: on some PCs the mouse stuttered and the whole desktop felt slow while DeskDrawer was running.
+  Windows does not move the pointer until every program that watches the mouse has answered, and
+  DeskDrawer answered from the same place where it draws its boards. It now answers separately, at once,
+  and only while you can reach the desktop with the pointer. (Thank you for the report.)
+- Fixed: **Show desktop** (`Win` + `D`, or the right end of the taskbar) hid the boards on Windows 10 and
+  on Windows 11 before 24H2. (Thank you for the report.)
+- Boards take less work to draw: only the icons that changed are repainted.
+- Fixed: on a monitor with a different scale than the main one, board text was drawn at the wrong size.
+
+## 1.3.1
+*Also contains 1.3.0, which was not released on its own.*
 - **Folder boards** (new). Turn any board except the default one into a real folder on your desktop:
   board menu → the folder-with-arrow button. The folder is named after the board, the board's files move
   into it, and the board shows what is inside, marked by faint diagonal stripes. Drag icons in and out
