@@ -1,7 +1,7 @@
 {
   "name": "DeskDrawer — Lightweight Windows Desktop Organizer",
   "short_name": "DeskDrawer",
-  "description": "DeskDrawer is a lightweight desktop organizer for Windows. It groups desktop icons, files, folders and shortcuts into clean transparent boards without moving your files, adding bulky title bars, or changing how your desktop works. One-time purchase. No ads, no telemetry, no subscriptions, no bundled plugins.",
+  "description": "DeskDrawer is a lightweight desktop organizer for Windows. It groups desktop icons, files, folders and shortcuts into clean transparent boards without moving your files, adding bulky title bars, or changing how your desktop works. When you want one, a board can also be a real folder. One-time purchase. No ads, no telemetry, no subscriptions, no bundled plugins.",
   "id": "/",
   "start_url": "/",
   "scope": "/",

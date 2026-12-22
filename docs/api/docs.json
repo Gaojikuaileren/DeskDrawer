@@ -1,5 +1,5 @@
 {
-  "updated": "2026-10-04",
+  "updated": "2026-12-22",
   "count": 21,
   "items": [
     {
@@ -69,7 +69,7 @@
       "slug": "languages",
       "title": "Languages and language independence",
       "group": "Using DeskDrawer",
-      "description": "DeskDrawer's Store listing is available in 16 languages, and the application itself is designed so that using it depends very little on reading text at all.",
+      "description": "DeskDrawer's Store listing is available in 28 languages, and the application itself is designed so that using it depends very little on reading text at all.",
       "url": "https://deskdrawer.pages.dev/docs/languages/"
     },
     {

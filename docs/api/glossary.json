@@ -1,6 +1,6 @@
 {
-  "updated": "2026-10-04",
-  "count": 35,
+  "updated": "2026-12-22",
+  "count": 36,
   "items": [
     {
       "slug": "desktop-organizer",
@@ -81,10 +81,17 @@
       "url": "https://deskdrawer.pages.dev/glossary/folded-board/"
     },
     {
+      "slug": "folder-board",
+      "term": "Folder board",
+      "aka": [],
+      "definition": "A folder board is a DeskDrawer board backed by a real folder on the desktop: it shows what is inside that folder, and dragging an icon in or out of the board moves the file in or out of the folder.",
+      "url": "https://deskdrawer.pages.dev/glossary/folder-board/"
+    },
+    {
       "slug": "board-menu",
       "term": "Board menu",
       "aka": [],
-      "definition": "The board menu is DeskDrawer's own icon-only menu, opened by right-clicking a board's name block, containing new board, rename, delete, sorting, fill rows or columns, icon size, outline, rounded corners and quit.",
+      "definition": "The board menu is DeskDrawer's own icon-only menu, opened by right-clicking a board's name block, containing new board, rename, delete, folder board, sorting, fill rows or columns, icon size, outline, rounded corners and quit.",
       "url": "https://deskdrawer.pages.dev/glossary/board-menu/"
     },
     {
@@ -93,7 +100,7 @@
       "aka": [
         "notification area menu"
       ],
-      "definition": "The tray menu is DeskDrawer's application-level menu, opened from its system tray icon, containing new board, fix misplaced boards, switch view, bring back system icons (only while one is hidden), run at startup, open the configuration folder, help and quit.",
+      "definition": "The tray menu is DeskDrawer's application-level menu, opened from its system tray icon, containing new board, fix misplaced boards, switch view, shortcut arrows, bring back system icons (only while one is hidden), run at startup, open the configuration folder, help and quit.",
       "url": "https://deskdrawer.pages.dev/glossary/tray-menu/"
     },
     {
@@ -171,7 +178,7 @@
       "slug": "drag-into-folder",
       "term": "Drag into folder",
       "aka": [],
-      "definition": "Drag into folder is the gesture of dropping a file onto a folder icon shown on a board, which moves the file into that folder on disk — the only DeskDrawer gesture that relocates a file.",
+      "definition": "Drag into folder is the gesture of dropping a file onto a folder icon shown on a board, which moves the file into that folder on disk.",
       "url": "https://deskdrawer.pages.dev/glossary/drag-into-folder/"
     },
     {
