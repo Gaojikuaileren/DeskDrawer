@@ -520,18 +520,6 @@ Most releases have been stability work, and that is still where most of the effo
 that hides your desktop icon layer and handles your files earns feature work only after it is
 reliable. [[eight-rounds-of-audits]] describes what that has involved.
 
-## In the next update
-
-Built and being tested, not on the Microsoft Store yet. It will ship as **1.3.2** — no date is
-promised here either. It is a release of fixes:
-
-- **The mouse no longer waits for DeskDrawer.** On some PCs the pointer stuttered and the whole desktop
-  felt slow while it was running. [[performance]] explains the cause.
-- **Show desktop** (<kbd>Win</kbd>+<kbd>D</kbd> or the corner of the taskbar) keeps the boards in place on
-  Windows 10 and on Windows 11 before 24H2 too. See [[windows-integration]].
-- Boards take less work to draw: only the icons that changed are repainted.
-- On a monitor with a different scale than the main one, board text is drawn at the right size.
-
 ## Being considered
 
 Not commitments — things that are genuinely open.

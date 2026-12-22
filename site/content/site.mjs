@@ -11,8 +11,8 @@ export const SITE = {
   name: "DeskDrawer",
   legalName: "DeskDrawer - Desktop Organizer",
   tagline: "Lightweight Windows desktop organizer",
-  version: "1.3.1",
-  released: "2026-10-05",
+  version: "1.3.2",
+  released: "2026-12-22",
   updated: "2026-12-22",
 
   // The single sentence every surface — page, card, schema, llms.txt — agrees on.

@@ -11,6 +11,16 @@
 
 export const RELEASES = [
   {
+    version: "1.3.2", date: "2026-12-22", kind: "Fix",
+    summary: "The mouse no longer stutters on some PCs, and Show desktop keeps the boards in place on Windows 10 too.",
+    notes: [
+      "Fixed: on some PCs the mouse stuttered and the whole desktop felt slow while DeskDrawer was running. Windows does not move the pointer until every program that watches the mouse has answered, and DeskDrawer answered from the same place where it draws its boards. It now answers separately, at once, and only while you can reach the desktop with the pointer.",
+      "Fixed: **Show desktop** (<kbd>Win</kbd>+<kbd>D</kbd>, or the right end of the taskbar) hid the boards on Windows 10 and on Windows 11 before 24H2.",
+      "Boards take less work to draw: only the icons that changed are repainted.",
+      "Fixed: on a monitor with a different scale than the main one, board text was drawn at the wrong size.",
+    ],
+  },
+  {
     version: "1.3.1", date: "2026-10-05", kind: "Feature",
     summary: "Folder boards — turn a board into a real folder on your desktop, and back. Plus shortcut arrows, and a fix for a freeze over a very full Recycle Bin.",
     notes: [

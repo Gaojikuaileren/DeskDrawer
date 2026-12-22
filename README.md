@@ -6,7 +6,8 @@ It is designed to be quiet, local-first, and clean: one-time purchase, no ads, n
 
 **Website: [deskdrawer.pages.dev](https://deskdrawer.pages.dev/)** · **[Get it on the Microsoft Store](https://apps.microsoft.com/detail/9n904wfphzfz)**
 
-> **New in 1.3.1:** [folder boards](#folder-boards) and the shortcut-arrow toggle. See the
+> **New in 1.3.2:** a smoother mouse, and **Show desktop** (`Win` + `D`) keeps your boards in place on
+> Windows 10 too. New in 1.3.1: [folder boards](#folder-boards) and the shortcut-arrow toggle. See the
 > [changelog](CHANGELOG.md).
 
 > **Full documentation is on the website.** This README is a quick visual guide; the site has the

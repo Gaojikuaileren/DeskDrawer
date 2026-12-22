@@ -1,6 +1,6 @@
 # Changelog
 
-## Next update — 1.3.2 (not on the Microsoft Store yet)
+## 1.3.2
 - Fixed: on some PCs the mouse stuttered and the whole desktop felt slow while DeskDrawer was running.
   Windows does not move the pointer until every program that watches the mouse has answered, and
   DeskDrawer answered from the same place where it draws its boards. It now answers separately, at once,
